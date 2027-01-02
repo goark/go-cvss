@@ -128,10 +128,10 @@ func (tm *Temporal) Encode() (string, error) {
 	}
 	bs, _ := tm.Base.Encode()
 	r := &strings.Builder{}
-	r.WriteString(bs)                                     //Vector of Base metrics
-	r.WriteString(fmt.Sprintf("/%v:%v", metricE, tm.E))   //Exploitability
-	r.WriteString(fmt.Sprintf("/%v:%v", metricRL, tm.RL)) //Remediation Level
-	r.WriteString(fmt.Sprintf("/%v:%v", metricRC, tm.RC)) //Report Confidence
+	r.WriteString(bs)                         //Vector of Base metrics
+	fmt.Fprintf(r, "/%v:%v", metricE, tm.E)   //Exploitability
+	fmt.Fprintf(r, "/%v:%v", metricRL, tm.RL) //Remediation Level
+	fmt.Fprintf(r, "/%v:%v", metricRC, tm.RC) //Report Confidence
 	return r.String(), tm.GetError()
 }
 

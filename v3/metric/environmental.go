@@ -197,18 +197,18 @@ func (em *Environmental) Encode() (string, error) {
 	}
 	ts, _ := em.Temporal.Encode()
 	r := &strings.Builder{}
-	r.WriteString(ts)                                       //Vector of Temporal metrics
-	r.WriteString(fmt.Sprintf("/%v:%v", metricCR, em.CR))   //Confidentiality Requirement
-	r.WriteString(fmt.Sprintf("/%v:%v", metricIR, em.IR))   //Integrity Requirement
-	r.WriteString(fmt.Sprintf("/%v:%v", metricAR, em.AR))   //Availability Requirement
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMAV, em.MAV)) //Modified Attack Vector
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMAC, em.MAC)) //Modified Attack Complexity
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMPR, em.MPR)) //Modified Privileges Required
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMUI, em.MUI)) //Modified User Interaction
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMS, em.MS))   //Modified Scope
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMC, em.MC))   //Modified Confidentiality Impact
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMI, em.MI))   //Modified Integrity Impact
-	r.WriteString(fmt.Sprintf("/%v:%v", metricMA, em.MA))   //Modified Availability Impact
+	r.WriteString(ts)                           //Vector of Temporal metrics
+	fmt.Fprintf(r, "/%v:%v", metricCR, em.CR)   //Confidentiality Requirement
+	fmt.Fprintf(r, "/%v:%v", metricIR, em.IR)   //Integrity Requirement
+	fmt.Fprintf(r, "/%v:%v", metricAR, em.AR)   //Availability Requirement
+	fmt.Fprintf(r, "/%v:%v", metricMAV, em.MAV) //Modified Attack Vector
+	fmt.Fprintf(r, "/%v:%v", metricMAC, em.MAC) //Modified Attack Complexity
+	fmt.Fprintf(r, "/%v:%v", metricMPR, em.MPR) //Modified Privileges Required
+	fmt.Fprintf(r, "/%v:%v", metricMUI, em.MUI) //Modified User Interaction
+	fmt.Fprintf(r, "/%v:%v", metricMS, em.MS)   //Modified Scope
+	fmt.Fprintf(r, "/%v:%v", metricMC, em.MC)   //Modified Confidentiality Impact
+	fmt.Fprintf(r, "/%v:%v", metricMI, em.MI)   //Modified Integrity Impact
+	fmt.Fprintf(r, "/%v:%v", metricMA, em.MA)   //Modified Availability Impact
 	return r.String(), em.GetError()
 }
 
