@@ -3,11 +3,11 @@ package cvsserr
 import "errors"
 
 var (
-	ErrNullPointer            = errors.New("Null reference instance")
+	ErrNullPointer            = errors.New("null reference instance")
 	ErrInvalidVector          = errors.New("invalid vector")
 	ErrNotSupportVer          = errors.New("not support version")
 	ErrNotSupportMetric       = errors.New("not support metric")
-	ErrInvalidTemplate        = errors.New("invalid templete string")
+	ErrInvalidTemplate        = errors.New("invalid template string")
 	ErrSameMetric             = errors.New("exist same metric")
 	ErrInvalidValue           = errors.New("invalid value of metric")
 	ErrNoBaseMetrics          = errors.New("no Base metrics")
@@ -16,7 +16,7 @@ var (
 	ErrMisordered             = errors.New("misordered vector string")
 )
 
-/* Copyright 2018-2023 Spiegel
+/* Copyright 2018-2027 Spiegel
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.

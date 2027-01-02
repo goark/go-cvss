@@ -134,13 +134,13 @@ func (m *Temporal) Encode() (string, error) {
 	r := &strings.Builder{}
 	r.WriteString(m.Base.String()) //Vector of Base metrics
 	if m.names[metricE] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricE, m.E)) // Exploitability
+		fmt.Fprintf(r, "/%s:%v", metricE, m.E) // Exploitability
 	}
 	if m.names[metricRL] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricRL, m.RL)) // Remediation Level
+		fmt.Fprintf(r, "/%s:%v", metricRL, m.RL) // Remediation Level
 	}
 	if m.names[metricRC] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricRC, m.RC)) // Report Conf
+		fmt.Fprintf(r, "/%s:%v", metricRC, m.RC) // Report Conf
 	}
 	return r.String(), m.GetError()
 }

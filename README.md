@@ -1,9 +1,10 @@
 # [go-cvss] - Common Vulnerability Scoring System (CVSS)
 
-[![check vulns](https://github.com/goark/go-cvss/workflows/vulns/badge.svg)](https://github.com/goark/go-cvss/actions)
-[![lint status](https://github.com/goark/go-cvss/workflows/lint/badge.svg)](https://github.com/goark/go-cvss/actions)
-[![GitHub license](https://img.shields.io/badge/license-Apache%202-blue.svg)](https://raw.githubusercontent.com/goark/go-cvss/master/LICENSE)
+[![ci status](https://github.com/goark/go-cvss/workflows/ci/badge.svg)](https://github.com/goark/go-cvss/actions)
+[![codeql status](https://github.com/goark/go-cvss/workflows/CodeQL/badge.svg)](https://github.com/goark/go-cvss/actions)
+[![GitHub license](https://img.shields.io/badge/license-Apache%202-blue.svg)](https://raw.githubusercontent.com/goark/go-cvss/main/LICENSE)
 [![GitHub release](https://img.shields.io/github/release/goark/go-cvss.svg)](https://github.com/goark/go-cvss/releases/latest)
+[![Go reference](https://pkg.go.dev/badge/github.com/goark/go-cvss.svg)](https://pkg.go.dev/github.com/goark/go-cvss)
 
 Importing CVSS vector and scoring.
 

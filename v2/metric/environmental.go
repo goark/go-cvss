@@ -151,19 +151,19 @@ func (m *Environmental) Encode() (string, error) {
 	r := &strings.Builder{}
 	r.WriteString(m.Temporal.String()) //Vector of Temporal metrics
 	if m.names[metricCDP] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricCDP, m.CDP)) // Collateral Damage Potential
+		fmt.Fprintf(r, "/%s:%v", metricCDP, m.CDP) // Collateral Damage Potential
 	}
 	if m.names[metricTD] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricTD, m.TD)) // Target Distribution
+		fmt.Fprintf(r, "/%s:%v", metricTD, m.TD) // Target Distribution
 	}
 	if m.names[metricCR] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricCR, m.CR)) // Confidentiality Requirement
+		fmt.Fprintf(r, "/%s:%v", metricCR, m.CR) // Confidentiality Requirement
 	}
 	if m.names[metricIR] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricIR, m.IR)) // Integrity Requirement
+		fmt.Fprintf(r, "/%s:%v", metricIR, m.IR) // Integrity Requirement
 	}
 	if m.names[metricAR] {
-		r.WriteString(fmt.Sprintf("/%s:%v", metricAR, m.AR)) // Availability Requirement
+		fmt.Fprintf(r, "/%s:%v", metricAR, m.AR) // Availability Requirement
 	}
 	return r.String(), m.GetError()
 }
@@ -190,7 +190,7 @@ func (m *Environmental) Score() float64 {
 	if m.Temporal.IsEmpty() {
 		adjustedTemporal = baseScore
 	} else {
-		adjustedTemporal = m.Temporal.score(baseScore)
+		adjustedTemporal = m.score(baseScore)
 	}
 	if m.IsEmpty() {
 		return adjustedTemporal
